@@ -10,7 +10,12 @@ const LS_KEY_CURRENT_CHANNEL = 'mam.currentChannelId';
 
 const DEFAULT_NEBULA_CONTEXT: NebulaState = {
   pageTitle: { title: 'Nebula' },
-  currentChannelId: JSON.parse(localStorage.getItem(LS_KEY_CURRENT_CHANNEL) || 'null'),
+  // This window's channel survives a reload; a new window takes the last one used
+  currentChannelId: JSON.parse(
+    sessionStorage.getItem(LS_KEY_CURRENT_CHANNEL) ??
+      localStorage.getItem(LS_KEY_CURRENT_CHANNEL) ??
+      'null'
+  ),
   focusedAsset: null,
   selectedAssets: [],
   settingsVersion: 0,
@@ -42,6 +47,7 @@ export const NebulaProvider: React.FC<NebulaProviderProps> = ({
   }, []);
 
   const setCurrentChannel = useCallback((channelId: number | null) => {
+    sessionStorage.setItem(LS_KEY_CURRENT_CHANNEL, JSON.stringify(channelId));
     localStorage.setItem(LS_KEY_CURRENT_CHANNEL, JSON.stringify(channelId));
     setNebulaState((prev) => ({ ...prev, currentChannelId: channelId }));
   }, []);

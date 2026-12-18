@@ -45,7 +45,8 @@ export const BrowserProvider = ({ children }: { children: React.ReactNode }) => 
   );
   const [userViews, setUserViews] = useLocalStorage(
     'mam.browser.userViews',
-    NO_USER_VIEWS
+    NO_USER_VIEWS,
+    { sync: true }
   );
   const [siteWidths, setSiteWidths] = useLocalStorage('mam.browser.widths', NO_WIDTHS);
   const [selections, setSelections] = useState<Record<string, number[]>>({});
